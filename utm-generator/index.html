@@ -2,399 +2,367 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>UTM Link Generator — Ponsphaera</title>
-
-<!-- SEO -->
-<meta name="description" content="Free UTM link generator by Ponsphaera. Build trackable marketing links for Instagram, Facebook, TikTok, email and more in seconds.">
-<meta property="og:title" content="UTM Link Generator — Ponsphaera">
-<meta property="og:description" content="Build trackable links for every platform in seconds. Free tool by Ponsphaera.">
-<meta property="og:url" content="https://ponsphaera.com/utm-generator">
-<meta name="robots" content="index, follow">
-
-<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-
-<!-- Google tag -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3F41CRDZBW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3F41CRDZBW');
-</script>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap">
 <style>
   :root {
-    --bg:    #ffffff;
-    --green: #39ff8c;
-    --blue:  #2bd9ff;
-    --navy:  #0a1830;
-    --gold:  #d9b34a;
-    --ink:   #0a1830;
-    --ink-soft: #5a6472;
-    --surface: #f5f7fa;
-    --surface2: #edf0f5;
-    --border: rgba(10,24,48,0.10);
-    --border-accent: rgba(57,255,140,0.35);
+    --navy:    #0b1a2e;
+    --navy2:   #0d2240;
+    --teal:    #00e5b4;
+    --teal2:   #00c896;
+    --green:   #39ff9e;
+    --btn-l:   #00e5c8;
+    --btn-r:   #39ff9e;
+    --fg-dark: #ffffff;
+    --fg-muted-dark: rgba(255,255,255,0.65);
+    --bg-form: #f4f5f7;
+    --card:    #ffffff;
+    --border:  #e0e2e8;
+    --fg:      #0b1a2e;
+    --fg-muted:#5a6478;
+    --accent:  #00c896;
+    --accent-soft: rgba(0,229,180,0.12);
+    --accent-border: rgba(0,229,180,0.4);
+    --copied:  #22c55e;
+    --copied-soft: rgba(34,197,94,0.12);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  html, body {
-    font-family: 'Space Grotesk', sans-serif;
-    background: var(--bg);
-    color: var(--ink);
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-form);
+    color: var(--fg);
     min-height: 100vh;
   }
 
   /* ── NAV ── */
   nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(10,24,48,0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(57,255,140,0.12);
-    padding: 0 24px;
+    background: var(--navy);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    padding: 0 32px;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
-
   .nav-logo {
-    font-family: 'Anton', sans-serif;
-    font-size: 22px;
-    letter-spacing: 0.04em;
-    background: linear-gradient(100deg, var(--green), var(--blue));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    text-transform: uppercase;
     text-decoration: none;
   }
-
-  .nav-back {
+  .nav-link {
     font-size: 13px;
-    font-weight: 500;
-    color: rgba(255,255,255,0.6);
+    color: var(--fg-muted-dark);
     text-decoration: none;
-    transition: color 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-weight: 500;
+    transition: color 0.15s;
   }
-
-  .nav-back:hover { color: var(--green); }
+  .nav-link:hover { color: var(--teal); }
 
   /* ── HERO ── */
   .hero {
     background: var(--navy);
-    padding: 64px 24px 56px;
+    background-image: radial-gradient(ellipse 60% 80% at 50% 110%, rgba(0,229,180,0.12) 0%, transparent 70%);
     text-align: center;
-    position: relative;
-    overflow: hidden;
+    padding: 56px 24px 64px;
   }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 60% 50% at 20% 50%, rgba(57,255,140,0.07) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(43,217,255,0.07) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-eyebrow {
+  .free-pill {
     display: inline-block;
+    border: 1.5px solid var(--teal);
+    border-radius: 20px;
+    padding: 4px 16px;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--green);
-    background: rgba(57,255,140,0.1);
-    border: 1px solid rgba(57,255,140,0.25);
-    border-radius: 100px;
-    padding: 5px 14px;
+    color: var(--teal);
     margin-bottom: 20px;
   }
-
   .hero h1 {
-    font-family: 'Anton', sans-serif;
-    font-size: clamp(36px, 8vw, 60px);
-    letter-spacing: 0.03em;
-    line-height: 1.0;
-    background: linear-gradient(100deg, var(--green) 0%, var(--green) 40%, var(--blue) 70%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 8px rgba(57,255,140,0.3)) drop-shadow(0 0 24px rgba(43,217,255,0.2));
-    margin-bottom: 16px;
+    font-family: 'Bebas Neue', 'Anton', 'Impact', sans-serif;
+    font-size: clamp(64px, 12vw, 110px);
+    line-height: 0.95;
+    color: var(--teal);
+    letter-spacing: 0.01em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 60px rgba(0,229,180,0.25);
   }
-
   .hero p {
-    font-size: 16px;
-    color: rgba(255,255,255,0.6);
-    max-width: 480px;
+    font-size: 15px;
+    color: var(--fg-muted-dark);
+    max-width: 460px;
     margin: 0 auto;
     line-height: 1.6;
   }
 
-  /* ── MAIN ── */
-  .main {
-    max-width: 680px;
+  /* ── FORM AREA ── */
+  .form-area {
+    padding: 40px 16px 64px;
+  }
+  .form-inner {
+    max-width: 620px;
     margin: 0 auto;
-    padding: 40px 16px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  /* ── INPUT CARD ── */
-  .input-card {
-    background: var(--surface);
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 28px 24px;
-    margin-bottom: 32px;
+    border-radius: 14px;
+    padding: 5px;
   }
-
-  .section-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-bottom: 20px;
-  }
-
-  .field-group {
-    margin-bottom: 18px;
-  }
-
-  .field-group:last-of-type { margin-bottom: 0; }
-
-  .field-label {
+  .tab-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    font-family: inherit;
     font-size: 13px;
     font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 7px;
-    display: block;
+    color: var(--fg-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    color: var(--teal);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: flex; flex-direction: column; gap: 16px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .card-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--fg-muted); margin-bottom: 18px;
   }
 
-  .field-hint {
-    font-size: 11px;
-    color: var(--ink-soft);
-    margin-bottom: 7px;
-    display: block;
+  /* ── SOURCE PICKER ── */
+  .source-hero-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
+  .badge {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; background: var(--navy); color: var(--teal);
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .source-hero-sub {
+    font-size: 12px; color: var(--fg-muted); margin-bottom: 14px;
+  }
+  .source-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 0;
+  }
+  .source-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-form);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .source-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .source-chip.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .chip-icon {
+    width: 34px; height: 34px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; flex-shrink: 0;
+  }
+  .chip-icon.ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; }
+  .chip-icon.fb { background: #1877f2; color: #fff; }
+  .chip-icon.tt { background: #000; color: #fff; }
+  .chip-icon.gg { background: #4285f4; color: #fff; }
+  .chip-icon.em { background: #34a853; color: #fff; }
+  .chip-icon.cu { background: #e8e8ee; color: var(--fg-muted); }
+  .chip-label {
+    font-size: 11px; font-weight: 600; color: var(--fg-muted);
+    text-align: center; line-height: 1.3;
+  }
+  .source-chip.selected .chip-label { color: var(--accent); }
+
+  .custom-source-wrap { display: none; margin-top: 10px; }
+  .custom-source-wrap.visible { display: block; }
+
+  /* ── FIELD ROW ── */
+  .field-row { display: flex; flex-direction: column; gap: 6px; }
+  .fields { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+  label { font-size: 13px; font-weight: 600; color: var(--fg); }
+  label .hint { font-size: 12px; color: var(--fg-muted); font-weight: 400; margin-left: 4px; }
 
   input[type="text"] {
     width: 100%;
-    background: #fff;
+    background: var(--bg-form);
     border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-family: 'Space Grotesk', sans-serif;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: inherit;
     font-size: 14px;
-    color: var(--ink);
+    color: var(--fg);
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s;
   }
+  input[type="text"]:focus { border-color: var(--accent); background: #fff; }
+  input[type="text"]::placeholder { color: #aab0be; }
 
-  input[type="text"]:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(57,255,140,0.12);
-  }
-
-  input[type="text"]::placeholder { color: #bfc5cf; }
-
+  /* ── BUTTON ── */
   .generate-btn {
     width: 100%;
-    background: linear-gradient(100deg, var(--green), var(--blue));
+    background: linear-gradient(90deg, var(--btn-l), var(--btn-r));
     color: var(--navy);
     border: none;
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 15px;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: inherit;
     font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.02em;
     cursor: pointer;
-    margin-top: 20px;
-    transition: opacity 0.15s, transform 0.1s, box-shadow 0.15s;
-    box-shadow: 0 4px 18px rgba(43,217,255,0.25);
+    transition: opacity 0.15s, transform 0.1s;
+    letter-spacing: -0.01em;
+    margin-top: 6px;
   }
-
-  .generate-btn:hover {
-    opacity: 0.92;
-    box-shadow: 0 6px 24px rgba(43,217,255,0.4);
-  }
-
+  .generate-btn:hover { opacity: 0.9; }
   .generate-btn:active { transform: scale(0.99); }
 
-  /* ── RESULTS ── */
+  /* ── SINGLE RESULT ── */
+  .single-result { display: none; flex-direction: column; gap: 12px; }
+  .single-result.visible { display: flex; }
+
+  .single-link-box {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .single-link-box .link-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+  }
+  .single-link-box .link-url {
+    font-family: 'SF Mono','Fira Code',monospace;
+    font-size: 13px; color: #fff;
+    word-break: break-all; line-height: 1.6;
+  }
+
+  .utm-breakdown {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .utm-row { display: flex; align-items: baseline; gap: 8px; font-size: 12px; }
+  .utm-key { color: var(--fg-muted); min-width: 120px; flex-shrink: 0; font-family: 'SF Mono','Fira Code',monospace; }
+  .utm-val { color: var(--accent); font-weight: 700; font-family: 'SF Mono','Fira Code',monospace; }
+
+  .single-copy-btn {
+    width: 100%;
+    background: linear-gradient(90deg, var(--btn-l), var(--btn-r));
+    color: var(--navy);
+    border: none; border-radius: 12px; padding: 14px;
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .single-copy-btn:hover { opacity: 0.9; }
+  .single-copy-btn.copied { background: var(--copied); color: #fff; }
+
+  /* ── ALL PLATFORMS RESULTS ── */
   .results { display: none; flex-direction: column; gap: 10px; }
   .results.visible { display: flex; }
 
-  .platform-group-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin-top: 12px;
-    margin-bottom: 2px;
-    padding-left: 2px;
+  .result-section-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--fg-muted);
+    margin-top: 6px; margin-bottom: 2px; padding-left: 2px;
   }
-
   .link-card {
-    background: #fff;
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px 15px;
+    display: flex; align-items: flex-start; gap: 12px;
   }
-
-  .link-card:hover {
-    border-color: rgba(57,255,140,0.4);
-    box-shadow: 0 2px 12px rgba(57,255,140,0.08);
-  }
-
-  .platform-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 800;
-    flex-shrink: 0;
-    letter-spacing: 0;
-  }
-
-  .icon-ig  { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; }
-  .icon-fb  { background: #1877f2; color: #fff; }
-  .icon-tt  { background: #010101; color: #fff; }
-  .icon-em  { background: #34a853; color: #fff; }
-  .icon-gg  { background: #4285f4; color: #fff; }
-  .icon-meta { background: linear-gradient(135deg,#0082fb,#00b2ff); color:#fff; }
-  .icon-gen  { background: var(--navy); color: var(--green); font-size:13px; }
-
   .link-info { flex: 1; min-width: 0; }
-
-  .link-platform-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 3px;
+  .link-platform {
+    font-size: 12px; font-weight: 600; color: var(--fg);
+    margin-bottom: 4px; display: flex; align-items: center; gap: 7px;
   }
+  .platform-icon {
+    width: 18px; height: 18px; border-radius: 4px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; flex-shrink: 0;
+  }
+  .icon-ig { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); color:#fff; }
+  .icon-fb { background: #1877f2; color:#fff; }
+  .icon-tt { background: #000; color:#fff; }
+  .icon-em { background: #34a853; color:#fff; }
+  .icon-gg { background: #4285f4; color:#fff; }
 
   .link-url {
-    font-size: 11px;
-    color: var(--ink-soft);
-    word-break: break-all;
-    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
-    line-height: 1.5;
+    font-size: 11.5px; color: var(--fg-muted); word-break: break-all;
+    font-family: 'SF Mono','Fira Code',monospace; line-height: 1.5;
   }
-
   .copy-btn {
     flex-shrink: 0;
-    background: var(--surface2);
-    border: 1.5px solid var(--border);
-    border-radius: 9px;
-    padding: 7px 13px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
+    background: var(--bg-form); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 7px 12px;
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    color: var(--fg-muted); cursor: pointer; transition: all 0.15s; white-space: nowrap;
   }
-
-  .copy-btn:hover {
-    background: rgba(57,255,140,0.1);
-    border-color: var(--green);
-    color: #1a7a45;
-  }
-
-  .copy-btn.copied {
-    background: rgba(57,255,140,0.12);
-    border-color: var(--green);
-    color: #1a7a45;
-  }
+  .copy-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .copy-btn.copied { background: var(--copied-soft); border-color: var(--copied); color: var(--copied); }
 
   .copy-all-btn {
     width: 100%;
-    background: var(--navy);
-    color: #fff;
-    border: none;
-    border-radius: 14px;
-    padding: 14px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: all 0.15s;
+    background: var(--navy); color: var(--teal);
+    border: 1.5px solid var(--navy); border-radius: 12px; padding: 13px;
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; margin-top: 2px;
   }
+  .copy-all-btn:hover { background: var(--navy2); }
+  .copy-all-btn.copied { background: var(--copied); border-color: var(--copied); color: #fff; }
 
-  .copy-all-btn:hover {
-    background: #0d2140;
-    box-shadow: 0 4px 16px rgba(10,24,48,0.2);
-  }
-
-  .copy-all-btn.copied {
-    background: linear-gradient(100deg, #1a7a45, #1a6b7a);
-  }
-
-  /* ── TIP BOX ── */
   .tip {
-    background: rgba(10,24,48,0.04);
-    border: 1.5px solid var(--border);
-    border-left: 3px solid var(--green);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 13px;
-    color: var(--ink-soft);
-    line-height: 1.65;
-    margin-top: 6px;
+    background: rgba(0,229,180,0.08); border: 1px solid rgba(0,229,180,0.25);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: 12px; color: var(--fg-muted); line-height: 1.6;
   }
+  .tip strong { color: var(--accent); }
 
-  .tip strong { color: var(--ink); }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--navy);
-    text-align: center;
-    padding: 32px 24px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-
-  footer a {
-    font-family: 'Anton', sans-serif;
-    font-size: 20px;
-    letter-spacing: 0.04em;
-    background: linear-gradient(100deg, var(--green), var(--blue));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-decoration: none;
-  }
-
-  footer p {
-    font-size: 12px;
-    color: rgba(255,255,255,0.3);
-    margin-top: 8px;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 480px) {
-    .link-card { flex-wrap: wrap; }
+  @media (max-width: 540px) {
+    nav { padding: 0 16px; }
+    .source-grid { grid-template-columns: repeat(2, 1fr); }
+    .link-card { flex-direction: column; }
     .copy-btn { width: 100%; text-align: center; }
   }
 </style>
@@ -403,295 +371,299 @@
 
 <!-- NAV -->
 <nav>
-  <a href="/" class="nav-logo">PONSPHAERA</a>
-  <a href="/" class="nav-back">Check Out Our Events →</a>
+  <a class="nav-logo" href="https://ponsphaera.com">Ponsphaera</a>
+  <a class="nav-link" href="https://ponsphaera.com/gallery">Check Out Our Events →</a>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>UTM LINK<br>GENERATOR</h1>
+<div class="hero">
+  <div class="free-pill">Free Tool</div>
+  <h1>UTM Link<br>Generator</h1>
   <p>Build trackable links for every platform in seconds. Know exactly where your traffic comes from.</p>
-</section>
+</div>
 
-<!-- MAIN -->
-<main class="main">
+<!-- FORM AREA -->
+<div class="form-area">
+  <div class="form-inner">
 
-  <div class="input-card">
-    <div class="section-label">Setup Your Links</div>
-
-    <div class="field-group">
-      <label class="field-label">Your Website URL</label>
-      <input type="text" id="baseUrl" value="" placeholder="https://yourwebsite.com">
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('single')">Single Link</button>
+      <button class="tab-btn" onclick="switchTab('all')">All Platforms</button>
     </div>
 
-    <div class="field-group">
-      <label class="field-label">Event / Campaign Name</label>
-      <span class="field-hint">Keep it short, no spaces — e.g. artbasel2026, halloween, newyears2027</span>
-      <input type="text" id="eventName" placeholder="e.g. artbasel2026">
-    </div>
+    <!-- ══ TAB: SINGLE LINK ══ -->
+    <div class="tab-panel active" id="tab-single">
 
-    <button class="generate-btn" onclick="generate()">Generate All Links →</button>
-  </div>
+      <div class="card">
+        <!-- SOURCE: BIG AND FIRST -->
+        <div class="source-hero-label">
+          Where are you sharing this?
+          <span class="badge">Start Here</span>
+        </div>
+        <div class="source-hero-sub">Pick the platform — this sets your utm_source in GA4</div>
 
-  <!-- RESULTS -->
-  <div class="results" id="results">
+        <div class="source-grid" id="sourceGrid">
+          <div class="source-chip" data-source="instagram" data-medium="social" onclick="selectSource(this)">
+            <span class="chip-icon ig">IG</span>
+            <span class="chip-label">Instagram</span>
+          </div>
+          <div class="source-chip" data-source="facebook" data-medium="social" onclick="selectSource(this)">
+            <span class="chip-icon fb">FB</span>
+            <span class="chip-label">Facebook</span>
+          </div>
+          <div class="source-chip" data-source="tiktok" data-medium="social" onclick="selectSource(this)">
+            <span class="chip-icon tt">TT</span>
+            <span class="chip-label">TikTok</span>
+          </div>
+          <div class="source-chip" data-source="google_ads" data-medium="cpc" onclick="selectSource(this)">
+            <span class="chip-icon gg">G</span>
+            <span class="chip-label">Google Ads</span>
+          </div>
+          <div class="source-chip" data-source="email" data-medium="email" onclick="selectSource(this)">
+            <span class="chip-icon em">✉</span>
+            <span class="chip-label">Email</span>
+          </div>
+          <div class="source-chip" data-source="custom" data-medium="" onclick="selectSource(this)">
+            <span class="chip-icon cu">✎</span>
+            <span class="chip-label">Other</span>
+          </div>
+        </div>
 
-    <div class="platform-group-label">General</div>
+        <div class="custom-source-wrap" id="customSourceWrap">
+          <input type="text" id="customSource" placeholder="e.g. linktree, posh, whatsapp, eventbrite" oninput="liveUpdate()">
+        </div>
 
-    <div class="link-card">
-      <span class="platform-icon icon-gen">🔗</span>
-      <div class="link-info">
-        <div class="link-platform-name">Universal Link</div>
-        <div class="link-url" id="general"></div>
+        <div class="fields">
+          <div class="field-row">
+            <label>Medium <span class="hint">— auto-filled, change if needed</span></label>
+            <input type="text" id="mediumInput" placeholder="social / cpc / email / story …" oninput="liveUpdate()">
+          </div>
+          <div class="field-row">
+            <label>Your Website URL</label>
+            <input type="text" id="baseUrlSingle" value="https://ponsphaera.com" oninput="liveUpdate()">
+          </div>
+          <div class="field-row">
+            <label>Campaign <span class="hint">— optional</span></label>
+            <input type="text" id="campaignSingle" placeholder="e.g. artbasel2026, halloween2026" oninput="liveUpdate()">
+          </div>
+        </div>
+
+        <button class="generate-btn" onclick="generateSingle()">Generate &amp; Copy Link →</button>
       </div>
-      <button class="copy-btn" onclick="copy(this,'general')">Copy</button>
-    </div>
 
-    <div class="platform-group-label">Paid Ads</div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-meta">M</span>
-      <div class="link-info">
-        <div class="link-platform-name">Meta Ads (Facebook & Instagram)</div>
-        <div class="link-url" id="meta-ads"></div>
+      <!-- RESULT -->
+      <div class="single-result" id="singleResult">
+        <div class="single-link-box">
+          <div class="link-label">Your Tracking Link</div>
+          <div class="link-url" id="singleUrl"></div>
+        </div>
+        <div class="utm-breakdown">
+          <div class="utm-row"><span class="utm-key">utm_source</span><span class="utm-val" id="brkSource">—</span></div>
+          <div class="utm-row"><span class="utm-key">utm_medium</span><span class="utm-val" id="brkMedium">—</span></div>
+          <div class="utm-row"><span class="utm-key">utm_campaign</span><span class="utm-val" id="brkCampaign">—</span></div>
+        </div>
+        <button class="single-copy-btn" id="singleCopyBtn" onclick="copySingle()">📋 Copy Link</button>
+        <div class="tip">In <strong>GA4</strong> this will show as: Source = <strong id="tipSource">—</strong> · Medium = <strong id="tipMedium">—</strong></div>
       </div>
-      <button class="copy-btn" onclick="copy(this,'meta-ads')">Copy</button>
+
     </div>
 
-    <div class="link-card">
-      <span class="platform-icon icon-gg">G</span>
-      <div class="link-info">
-        <div class="link-platform-name">Google Ads</div>
-        <div class="link-url" id="gads"></div>
+    <!-- ══ TAB: ALL PLATFORMS ══ -->
+    <div class="tab-panel" id="tab-all">
+
+      <div class="card">
+        <div class="card-label">Setup Your Links</div>
+        <div class="fields" style="margin-top:0">
+          <div class="field-row">
+            <label>Your Website URL</label>
+            <input type="text" id="baseUrl" value="https://ponsphaera.com" placeholder="https://ponsphaera.com">
+          </div>
+          <div class="field-row">
+            <label>Event / Campaign Name</label>
+            <input type="text" id="eventName" placeholder="e.g. artbasel2026, halloween2026, newyears2027">
+          </div>
+        </div>
+        <button class="generate-btn" onclick="generateAll()">Generate All Links →</button>
       </div>
-      <button class="copy-btn" onclick="copy(this,'gads')">Copy</button>
-    </div>
 
-    <div class="link-card">
-      <span class="platform-icon icon-tt">TT</span>
-      <div class="link-info">
-        <div class="link-platform-name">TikTok Ads</div>
-        <div class="link-url" id="tt-ads"></div>
+      <div class="results" id="results">
+        <div class="result-section-title">Instagram</div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-ig">IG</span>Instagram Bio Link</div><div class="link-url" id="ig-bio"></div></div><button class="copy-btn" onclick="copyLink(this,'ig-bio')">Copy</button></div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-ig">IG</span>Instagram Story / Swipe-Up</div><div class="link-url" id="ig-story"></div></div><button class="copy-btn" onclick="copyLink(this,'ig-story')">Copy</button></div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-ig">IG</span>Instagram Post Caption</div><div class="link-url" id="ig-post"></div></div><button class="copy-btn" onclick="copyLink(this,'ig-post')">Copy</button></div>
+
+        <div class="result-section-title">Facebook</div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-fb">FB</span>Facebook Post</div><div class="link-url" id="fb-post"></div></div><button class="copy-btn" onclick="copyLink(this,'fb-post')">Copy</button></div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-fb">FB</span>Facebook Event Page</div><div class="link-url" id="fb-event"></div></div><button class="copy-btn" onclick="copyLink(this,'fb-event')">Copy</button></div>
+
+        <div class="result-section-title">TikTok</div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-tt">TT</span>TikTok Bio Link</div><div class="link-url" id="tt-bio"></div></div><button class="copy-btn" onclick="copyLink(this,'tt-bio')">Copy</button></div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-tt">TT</span>TikTok Video Description</div><div class="link-url" id="tt-video"></div></div><button class="copy-btn" onclick="copyLink(this,'tt-video')">Copy</button></div>
+
+        <div class="result-section-title">Other</div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-em">✉</span>Email / Newsletter</div><div class="link-url" id="email"></div></div><button class="copy-btn" onclick="copyLink(this,'email')">Copy</button></div>
+        <div class="link-card"><div class="link-info"><div class="link-platform"><span class="platform-icon icon-gg">G</span>Google Ads (manual)</div><div class="link-url" id="gads"></div></div><button class="copy-btn" onclick="copyLink(this,'gads')">Copy</button></div>
+
+        <button class="copy-all-btn" id="copyAllBtn" onclick="copyAll()">📋 Copy All Links as Summary</button>
+        <div class="tip"><strong>Where to use these:</strong> Instagram bio → paste in profile URL. Stories → link sticker. TikTok → Linktree or direct bio. Google Ads → use only for manual campaigns; Google auto-tags with gclid.</div>
       </div>
-      <button class="copy-btn" onclick="copy(this,'tt-ads')">Copy</button>
-    </div>
 
-    <div class="platform-group-label">Instagram</div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-ig">IG</span>
-      <div class="link-info">
-        <div class="link-platform-name">Bio Link</div>
-        <div class="link-url" id="ig-bio"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'ig-bio')">Copy</button>
-    </div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-ig">IG</span>
-      <div class="link-info">
-        <div class="link-platform-name">Story / Link Sticker</div>
-        <div class="link-url" id="ig-story"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'ig-story')">Copy</button>
-    </div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-ig">IG</span>
-      <div class="link-info">
-        <div class="link-platform-name">Post Caption</div>
-        <div class="link-url" id="ig-post"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'ig-post')">Copy</button>
-    </div>
-
-    <div class="platform-group-label">Facebook</div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-fb">FB</span>
-      <div class="link-info">
-        <div class="link-platform-name">Post</div>
-        <div class="link-url" id="fb-post"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'fb-post')">Copy</button>
-    </div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-fb">FB</span>
-      <div class="link-info">
-        <div class="link-platform-name">Event Page</div>
-        <div class="link-url" id="fb-event"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'fb-event')">Copy</button>
-    </div>
-
-    <div class="platform-group-label">TikTok</div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-tt">TT</span>
-      <div class="link-info">
-        <div class="link-platform-name">Bio Link</div>
-        <div class="link-url" id="tt-bio"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'tt-bio')">Copy</button>
-    </div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-tt">TT</span>
-      <div class="link-info">
-        <div class="link-platform-name">Video Description</div>
-        <div class="link-url" id="tt-video"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'tt-video')">Copy</button>
-    </div>
-
-    <div class="platform-group-label">Other Channels</div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-em">✉</span>
-      <div class="link-info">
-        <div class="link-platform-name">Email / Newsletter</div>
-        <div class="link-url" id="email"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'email')">Copy</button>
-    </div>
-
-    <div class="link-card">
-      <span class="platform-icon icon-gg">G</span>
-      <div class="link-info">
-        <div class="link-platform-name">Google Ads (manual)</div>
-        <div class="link-url" id="gads"></div>
-      </div>
-      <button class="copy-btn" onclick="copy(this,'gads')">Copy</button>
-    </div>
-
-    <button class="copy-all-btn" id="copyAllBtn" onclick="copyAll()">📋 Copy All Links as Summary</button>
-
-    <div class="tip">
-      <strong>How to use these:</strong> Instagram bio → paste in your profile URL field. Stories → add as a link sticker. Facebook post / event → drop in the description. TikTok bio → paste directly or use a Linktree. All links report in GA4 under <strong>Acquisition → Traffic acquisition</strong> so you can see which platform drove the most visits to each event.
     </div>
 
   </div>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-  <a href="/">PONSPHAERA</a>
-  <p>© 2026 Ponsphaera. Miami, FL.</p>
-</footer>
+</div>
 
 <script>
-  const links = {};
+  const allLinks = {};
+  let selectedSource = '';
+  let selectedMedium = '';
+  let currentSingleUrl = '';
 
-  function slugify(t) {
-    return t.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9]/g,'');
-  }
+  function slugify(t) { return t.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9_]/g,''); }
 
   function buildURL(base, source, medium, campaign) {
     const b = base.trim().replace(/\/$/,'');
-    return `${b}?utm_source=${encodeURIComponent(source)}&utm_medium=${encodeURIComponent(medium)}&utm_campaign=${encodeURIComponent(campaign)}`;
+    let u = b + '?utm_source=' + encodeURIComponent(source);
+    if (medium)   u += '&utm_medium='   + encodeURIComponent(medium);
+    if (campaign) u += '&utm_campaign=' + encodeURIComponent(campaign);
+    return u;
   }
 
-  function generate() {
-    const base = document.getElementById('baseUrl').value.trim() || 'https://yourwebsite.com';
-    const rawEvent = document.getElementById('eventName').value.trim();
-    const inp = document.getElementById('eventName');
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active',(i===0)===(tab==='single')));
+    document.getElementById('tab-single').classList.toggle('active', tab==='single');
+    document.getElementById('tab-all').classList.toggle('active', tab==='all');
+  }
 
-    if (!rawEvent) {
-      inp.focus();
-      inp.style.borderColor = '#ef4444';
-      inp.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.12)';
-      setTimeout(() => { inp.style.borderColor = ''; inp.style.boxShadow = ''; }, 1600);
+  function selectSource(chip) {
+    document.querySelectorAll('.source-chip').forEach(c=>c.classList.remove('selected'));
+    chip.classList.add('selected');
+    const isCustom = chip.dataset.source === 'custom';
+    selectedSource = isCustom ? '' : chip.dataset.source;
+    selectedMedium = chip.dataset.medium || '';
+    document.getElementById('customSourceWrap').classList.toggle('visible', isCustom);
+    if (isCustom) { document.getElementById('customSource').focus(); selectedSource=''; }
+    const med = document.getElementById('mediumInput');
+    if (!isCustom) med.value = selectedMedium;
+    else med.value = '';
+    liveUpdate();
+  }
+
+  function getSource() {
+    if (selectedSource) return selectedSource;
+    return slugify(document.getElementById('customSource').value.trim());
+  }
+  function getMedium() { return document.getElementById('mediumInput').value.trim() || selectedMedium; }
+
+  function liveUpdate() {
+    if (document.getElementById('singleResult').classList.contains('visible')) generateSingle(true);
+  }
+
+  function generateSingle(silent) {
+    const src = getSource();
+    const med = getMedium();
+    const base = document.getElementById('baseUrlSingle').value.trim() || 'https://ponsphaera.com';
+    const campaign = slugify(document.getElementById('campaignSingle').value.trim());
+
+    if (!src) {
+      if (!silent) {
+        const grid = document.getElementById('sourceGrid');
+        grid.style.outline = '2px solid #ef4444';
+        grid.style.borderRadius = '12px';
+        setTimeout(()=>{ grid.style.outline=''; },1500);
+      }
       return;
     }
 
-    const ev = slugify(rawEvent);
-
-    links['general']  = buildURL(base,'direct',   'link',      ev);
-    links['meta-ads'] = buildURL(base,'facebook', 'cpc',      ev+'_metaads');
-    links['gads']     = buildURL(base,'google',   'cpc',      ev+'_googleads');
-    links['tt-ads']   = buildURL(base,'tiktok',   'cpc',      ev+'_tiktokads');
-    links['ig-bio']   = buildURL(base,'instagram','social',    ev+'_bio');
-    links['ig-story'] = buildURL(base,'instagram','story',     ev+'_story');
-    links['ig-post']  = buildURL(base,'instagram','social',    ev+'_post');
-    links['fb-post']  = buildURL(base,'facebook', 'social',   ev+'_post');
-    links['fb-event'] = buildURL(base,'facebook', 'event',    ev+'_eventpage');
-    links['tt-bio']   = buildURL(base,'tiktok',   'social',   ev+'_bio');
-    links['tt-video'] = buildURL(base,'tiktok',   'video',    ev+'_video');
-    links['email']    = buildURL(base,'email',    'newsletter',ev+'_email');
-
-    for (const [id,url] of Object.entries(links)) {
-      const el = document.getElementById(id);
-      if (el) el.textContent = url;
-    }
-
-    document.querySelectorAll('.copy-btn').forEach(b => {
-      b.classList.remove('copied'); b.textContent = 'Copy';
-    });
-    const cab = document.getElementById('copyAllBtn');
-    cab.classList.remove('copied');
-    cab.textContent = '📋 Copy All Links as Summary';
-
-    const r = document.getElementById('results');
-    r.classList.add('visible');
-    setTimeout(() => r.scrollIntoView({behavior:'smooth', block:'start'}), 60);
-
-    // GA4 event
-    if (typeof gtag !== 'undefined') {
-      gtag('event', 'utm_links_generated', { event_name: rawEvent });
+    const url = buildURL(base, src, med, campaign);
+    currentSingleUrl = url;
+    document.getElementById('singleUrl').textContent = url;
+    document.getElementById('brkSource').textContent = src;
+    document.getElementById('brkMedium').textContent = med || '(none)';
+    document.getElementById('brkCampaign').textContent = campaign || '(none)';
+    document.getElementById('tipSource').textContent = src;
+    document.getElementById('tipMedium').textContent = med || '(none)';
+    document.getElementById('singleResult').classList.add('visible');
+    if (!silent) {
+      copySingle();
+      document.getElementById('singleResult').scrollIntoView({behavior:'smooth',block:'nearest'});
     }
   }
 
-  function copy(btn, id) {
-    const url = links[id] || '';
-    if (!url) return;
-    navigator.clipboard.writeText(url).then(() => {
-      btn.textContent = '✓ Copied';
-      btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2200);
-    }).catch(() => {
-      const el = document.getElementById(id);
-      const r = document.createRange(); r.selectNodeContents(el);
-      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  function copySingle() {
+    if (!currentSingleUrl) return;
+    const btn = document.getElementById('singleCopyBtn');
+    navigator.clipboard.writeText(currentSingleUrl).then(()=>{
+      btn.textContent='✓ Copied!'; btn.classList.add('copied');
+      setTimeout(()=>{ btn.textContent='📋 Copy Link'; btn.classList.remove('copied'); },2000);
+    }).catch(()=>{
+      const el=document.getElementById('singleUrl');
+      const r=document.createRange(); r.selectNodeContents(el);
+      window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
+    });
+  }
+
+  function generateAll() {
+    const base = document.getElementById('baseUrl').value.trim() || 'https://ponsphaera.com';
+    const rawEvent = document.getElementById('eventName').value.trim();
+    if (!rawEvent) {
+      const el=document.getElementById('eventName');
+      el.focus(); el.style.borderColor='#ef4444';
+      setTimeout(()=>el.style.borderColor='',1500); return;
+    }
+    const e = slugify(rawEvent);
+    allLinks['ig-bio']   = buildURL(base,'instagram','social',    e+'_bio');
+    allLinks['ig-story'] = buildURL(base,'instagram','story',     e+'_story');
+    allLinks['ig-post']  = buildURL(base,'instagram','social',    e+'_post');
+    allLinks['fb-post']  = buildURL(base,'facebook', 'social',    e+'_post');
+    allLinks['fb-event'] = buildURL(base,'facebook', 'event',     e+'_eventpage');
+    allLinks['tt-bio']   = buildURL(base,'tiktok',   'social',    e+'_bio');
+    allLinks['tt-video'] = buildURL(base,'tiktok',   'video',     e+'_video');
+    allLinks['email']    = buildURL(base,'email',    'newsletter', e+'_email');
+    allLinks['gads']     = buildURL(base,'google_ads','cpc',      e);
+    for (const [id,url] of Object.entries(allLinks)) { const el=document.getElementById(id); if(el) el.textContent=url; }
+    document.querySelectorAll('.copy-btn,.copy-all-btn').forEach(b=>{ b.classList.remove('copied'); b.textContent=b.classList.contains('copy-all-btn')?'📋 Copy All Links as Summary':'Copy'; });
+    const r=document.getElementById('results'); r.classList.add('visible');
+    r.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function copyLink(btn,id) {
+    const url=allLinks[id]||''; if(!url) return;
+    navigator.clipboard.writeText(url).then(()=>{
+      btn.textContent='Copied!'; btn.classList.add('copied');
+      setTimeout(()=>{ btn.textContent='Copy'; btn.classList.remove('copied'); },2000);
+    }).catch(()=>{
+      const el=document.getElementById(id); const r=document.createRange();
+      r.selectNodeContents(el); window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
     });
   }
 
   function copyAll() {
-    const btn = document.getElementById('copyAllBtn');
-    const ev = document.getElementById('eventName').value.trim();
-    const lines = [
-      `UTM Links — ${ev}`,
-      '',
-      '🔗 Universal Link:   ' + (links['general']  || ''),
-      '',
-      '— PAID ADS —',
-      '📣 Meta Ads:         ' + (links['meta-ads'] || ''),
-      '🔍 Google Ads:       ' + (links['gads']     || ''),
-      '🎵 TikTok Ads:       ' + (links['tt-ads']   || ''),
-      '',
-      '— ORGANIC SOCIAL —',
-      '📸 Instagram Bio:    ' + (links['ig-bio']   || ''),
-      '📸 Instagram Story:  ' + (links['ig-story'] || ''),
-      '📸 Instagram Post:   ' + (links['ig-post']  || ''),
-      '👍 Facebook Post:    ' + (links['fb-post']  || ''),
-      '👍 Facebook Event:   ' + (links['fb-event'] || ''),
-      '🎵 TikTok Bio:       ' + (links['tt-bio']   || ''),
-      '🎵 TikTok Video:     ' + (links['tt-video'] || ''),
-      '',
-      '✉️  Email:            ' + (links['email']   || ''),
+    const btn=document.getElementById('copyAllBtn');
+    const event=document.getElementById('eventName').value.trim();
+    const lines=[
+      `UTM Links — ${event}`,'',
+      '📸 Instagram Bio: '+(allLinks['ig-bio']||''),
+      '📸 Instagram Story: '+(allLinks['ig-story']||''),
+      '📸 Instagram Post: '+(allLinks['ig-post']||''),'',
+      '👍 Facebook Post: '+(allLinks['fb-post']||''),
+      '👍 Facebook Event: '+(allLinks['fb-event']||''),'',
+      '🎵 TikTok Bio: '+(allLinks['tt-bio']||''),
+      '🎵 TikTok Video: '+(allLinks['tt-video']||''),'',
+      '✉️ Email: '+(allLinks['email']||''),
+      '🔍 Google Ads: '+(allLinks['gads']||''),
     ].join('\n');
-
-    navigator.clipboard.writeText(lines).then(() => {
-      btn.textContent = '✓ All Copied!';
-      btn.classList.add('copied');
-      setTimeout(() => { btn.textContent = '📋 Copy All Links as Summary'; btn.classList.remove('copied'); }, 2500);
+    navigator.clipboard.writeText(lines).then(()=>{
+      btn.textContent='✓ All Copied!'; btn.classList.add('copied');
+      setTimeout(()=>{ btn.textContent='📋 Copy All Links as Summary'; btn.classList.remove('copied'); },2500);
     });
   }
 
-  document.getElementById('eventName').addEventListener('keydown', e => {
-    if (e.key === 'Enter') generate();
+  document.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('campaignSingle').addEventListener('keydown',e=>{ if(e.key==='Enter') generateSingle(); });
+    document.getElementById('eventName').addEventListener('keydown',e=>{ if(e.key==='Enter') generateAll(); });
+    document.getElementById('customSource').addEventListener('keydown',e=>{ if(e.key==='Enter') generateSingle(); });
   });
 </script>
 </body>
